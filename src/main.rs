@@ -34,7 +34,14 @@ async fn main() -> anyhow::Result<()> {
         .init();
 
     let cli = Cli::parse();
-    let config = Arc::new(ServerConfig::load(cli.config.as_deref())?);
+    // If no path was given explicitly (--config / WEBRING_CONFIG), fall back
+    // to ./config.toml when it exists, so a plain `cargo run` picks up the
+    // conventional file next to the crate without extra flags.
+    let config_path = cli.config.or_else(|| {
+        let default = PathBuf::from("config.toml");
+        default.exists().then_some(default)
+    });
+    let config = Arc::new(ServerConfig::load(config_path.as_deref())?);
 
     tracing::info!(
         ring_name = %config.ring_name,

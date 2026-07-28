@@ -1,6 +1,9 @@
 FROM rust:1-slim AS build
 WORKDIR /build
-RUN apt-get update && apt-get install -y --no-install-recommends pkg-config libssl-dev && rm -rf /var/lib/apt/lists/*
+# rust:1-slim ships no C toolchain; build-essential provides `cc`, needed to
+# build aws-lc-sys (a transitive TLS dependency of reqwest), and cmake is
+# needed by its build script.
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake pkg-config libssl-dev && rm -rf /var/lib/apt/lists/*
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 COPY templates ./templates
