@@ -17,4 +17,8 @@
 
 {% block footer %}
 <p>Want to join this ring? Open a pull request against <a href="{{ members_repo_url }}">the members repository</a>.</p>
+{% if let Some(snippet) = embed_snippet %}
+<p>Once you're merged, add this to your site — replace <code>YOUR-SITE-URL-HERE</code> with your own URL (the same one from your PR):</p>
+<pre class="embed-snippet"><code>{{ snippet }}</code></pre>
+{% endif %}
 {% endblock %}

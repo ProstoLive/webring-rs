@@ -23,6 +23,11 @@ pub struct ServerConfig {
     pub health_check_timeout_secs: u64,
     /// Consecutive failed health checks required before a member is flagged unhealthy.
     pub unhealthy_threshold: u32,
+    /// This server's own public-facing URL (e.g. "https://ring.example.com"),
+    /// no trailing slash. Used only to render a ready-to-copy widget-embed
+    /// snippet on the catalog page — without it, joining members would have
+    /// no way to know the widget script's URL except being told out of band.
+    pub public_base_url: Option<String>,
 }
 
 impl Default for ServerConfig {
@@ -38,6 +43,7 @@ impl Default for ServerConfig {
             health_check_interval_secs: 600,
             health_check_timeout_secs: 5,
             unhealthy_threshold: 3,
+            public_base_url: None,
         }
     }
 }

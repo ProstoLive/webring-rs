@@ -35,3 +35,9 @@ health_check_timeout_secs = 5
 # unhealthy and skipped by /next, /prev, and /random. A single failure never
 # flags a member — this only kicks in after sustained downtime.
 unhealthy_threshold = 3
+
+# This server's own public URL, no trailing slash. Optional, but without it
+# the catalog page can't show members a ready-to-copy widget embed snippet
+# (see README's "Embeddable widget" section) — they'd have to be told the
+# widget script's URL some other way.
+# public_base_url = "https://ring.example.com"
