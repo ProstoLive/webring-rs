@@ -1,4 +1,4 @@
-FROM rust:1-slim AS build
+FROM rust:1-slim-bookworm AS build
 WORKDIR /build
 # rust:1-slim ships no C toolchain; build-essential provides `cc`, needed to
 # build aws-lc-sys (a transitive TLS dependency of reqwest), and cmake is

@@ -1,0 +1,14 @@
+services:
+  webring-rs:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.toml:/app/config.toml:ro
+      - webring-data:/data
+    environment:
+      WEBRING_CONFIG: /app/config.toml
+
+volumes:
+  webring-data:
