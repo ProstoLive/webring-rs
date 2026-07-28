@@ -1,0 +1,37 @@
+# Example config for webring-rs. Copy to config.toml and edit, or override
+# any of these individually with a WEBRING_<FIELD_NAME> environment variable
+# (e.g. WEBRING_LISTEN_ADDR=0.0.0.0:9000).
+
+# Display name for the ring, shown in the page title and header.
+ring_name = "My Webring"
+
+# Address the HTTP server listens on.
+listen_addr = "0.0.0.0:8080"
+
+# Git URL of the *separate* repository holding members.toml — the list of
+# ring members. People join by opening a PR against that repo; a human
+# moderator reviews and merges it there. This server only reads from it.
+members_repo_url = "https://github.com/your-name/your-webring-members.git"
+
+# Branch of the members repo to track.
+members_repo_branch = "main"
+
+# Path to the members list file within that repo.
+members_file_path = "members.toml"
+
+# Local working directory the members repo is cloned/pulled into.
+clone_dir = "./data/members-repo"
+
+# How often (in seconds) to re-pull the members repo and reload the list.
+sync_interval_secs = 300
+
+# How often (in seconds) to ping every member's URL to check it's reachable.
+health_check_interval_secs = 600
+
+# Per-request timeout (in seconds) for a single health-check ping.
+health_check_timeout_secs = 5
+
+# Consecutive failed health checks required before a member is flagged
+# unhealthy and skipped by /next, /prev, and /random. A single failure never
+# flags a member — this only kicks in after sustained downtime.
+unhealthy_threshold = 3
