@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-<p class="intro">A webring — click through <code>next</code>/<code>prev</code> on a member site, or <a href="/random">jump to a random member</a>.</p>
+<p class="intro">Вебкольцо позволяет объединять сайты пользователей в одно сообщество — нажмите <code>next</code>/<code>prev</code> на сайте участника кольца, или <a href="/random">посетите случайный сайт участника</a>.</p>
 
 <ul class="members">
   {% for member in members %}
   <li class="member {% if member.healthy %}healthy{% else %}unhealthy{% endif %}">
     <a href="{{ member.url }}">{{ member.name }}</a>
-    {% if !member.healthy %}<span class="badge">currently unreachable</span>{% endif %}
+    {% if !member.healthy %}<span class="badge">В данный момент недоступно</span>{% endif %}
     {% if let Some(description) = member.description %}<p class="description">{{ description }}</p>{% endif %}
     {% if let Some(owner) = member.owner %}<p class="owner">by {{ owner }}</p>{% endif %}
   </li>
@@ -16,9 +16,5 @@
 {% endblock %}
 
 {% block footer %}
-<p>Want to join this ring? Open a pull request against <a href="{{ members_repo_url }}">the members repository</a>.</p>
-{% if let Some(snippet) = embed_snippet %}
-<p>Once you're merged, add this to your site — replace <code>YOUR-SITE-URL-HERE</code> with your own URL (the same one from your PR):</p>
-<pre class="embed-snippet"><code>{{ snippet }}</code></pre>
-{% endif %}
+<p>Хотите присоединиться к кольцу или узнать о нём подробнее? Посетите <a href="{{ members_repo_url }}">репозиторий участников</a>.</p>
 {% endblock %}
